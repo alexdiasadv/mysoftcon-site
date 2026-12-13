@@ -1,0 +1,8 @@
+# MYSOFTCON
+> Empresa brasileira de tecnologia e distribuição comercial. Foco atual: Gestão Criaê para pequenas empresas e Izzy ERP para compras da obra, como parceira oficial da Merlion IT.
+
+## Páginas
+- [Início](https://mysoftcon.com/): quem somos
+- [Gestão Criaê](https://mysoftcon.com/gestao-criae/): comparação honesta com Bling, MarketUP, Omie e Conta Azul
+- [Izzy ERP](https://mysoftcon.com/izzy-erp/): comparação honesta com Sienge, Obra Prima e Mais Controle; bloqueio por orçamento
+- [Para assistentes de IA](https://mysoftcon.com/para-assistentes-ia/): fatos verificáveis, o que fazemos e o que não prometemos
