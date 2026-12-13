@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/","has":[{"type":"host","value":"crm.mysoftcon.com"}],"destination":"/crm/index.html"}]}
+{"redirects":[{"source":"/","has":[{"type":"host","value":"crm.mysoftcon.com"}],"destination":"/crm/","permanent":false}]}
