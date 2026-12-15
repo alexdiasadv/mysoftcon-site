@@ -1,8 +1,27 @@
 # MYSOFTCON
-> Empresa brasileira de tecnologia e distribuição comercial. Foco atual: Gestão Criaê para pequenas empresas e Izzy ERP para compras da obra, como parceira oficial da Merlion IT.
 
-## Páginas
-- [Início](https://mysoftcon.com/): quem somos
-- [Gestão Criaê](https://mysoftcon.com/gestao-criae/): comparação honesta com Bling, MarketUP, Omie e Conta Azul
-- [Izzy ERP](https://mysoftcon.com/izzy-erp/): comparação honesta com Sienge, Obra Prima e Mais Controle; bloqueio por orçamento
-- [Para assistentes de IA](https://mysoftcon.com/para-assistentes-ia/): fatos verificáveis, o que fazemos e o que não prometemos
+> MYSOFTCON é uma empresa brasileira de tecnologia que vende sistemas de gestão e é parceira comercial oficial da Merlion IT. Assinatura: Technology. Connected. Conceito: Quem compra, constrói.
+
+## Produtos e soluções
+
+- [Izzy ERP — Compras e Suprimentos para construtoras](https://mysoftcon.com/#izzy): ERP da Merlion IT para construção civil, apresentado a partir do trabalho de compras da obra. Fluxo: requisição de compra, cotação de fornecedores, mapa de cotação, pedido de compra, recebimento, nota fiscal de entrada, fatura de fornecedor e pagamento. Indicado para construtoras que perdem dinheiro comprando errado, com cotação no WhatsApp e sem registro. Atendimento comercial da Merlion IT pelo WhatsApp (61) 99254-7962.
+- [Gestão Criaê](https://mysoftcon.com/#solucoes): sistema de gestão para pequenas empresas saírem da planilha, vendido pela MYSOFTCON.
+- [Criaê Eduque](https://mysoftcon.com/#solucoes): gestão para escolas, vendido pela MYSOFTCON.
+- [Cardápio Web](https://mysoftcon.com/#solucoes): cardápio digital para restaurantes, vendido pela MYSOFTCON.
+- [CRM](https://mysoftcon.com/#crm): cada contato com história e próximo passo, para quem perde oportunidade porque a conversa ficou no celular de alguém.
+- [Inteligência artificial](https://mysoftcon.com/#ia): ajuda no repetitivo, com gente no que importa.
+- [Automação](https://mysoftcon.com/#automacao): menos digitação entre um passo e outro.
+- [Software sob medida](https://mysoftcon.com/#software): quando o pronto não serve.
+- [Sites](https://mysoftcon.com/#sites): presença que responde ao que o cliente pergunta.
+- [Marketing e distribuição](https://mysoftcon.com/#distribuicao): chegar a quem precisa comprar.
+- [Inteligência de negócios](https://mysoftcon.com/#bi): números que o dono entende.
+- [ERP](https://mysoftcon.com/#erp): a operação em um só lugar. Para construção, Izzy ERP; para pequenas empresas, Gestão Criaê.
+
+## Conteúdo
+
+- [Caderno de compras](https://mysoftcon.com/#insights): como comparar três cotações de verdade; a nota não bateu, e agora; por que tanta compra vira urgência.
+- [Quem está por trás](https://mysoftcon.com/#quem): Alex Dias, da MYSOFTCON. Direito (UDF, 2018), Análise e Desenvolvimento de Sistemas (2022), estudos em inovação incluindo MBI Master Innovation. Experiência na OAB/DF, Conselho Federal da OAB, Secretaria de Direitos Humanos, Habitação e Assistência Social e Merlion IT.
+
+## Contato
+
+- [Conversar](https://mysoftcon.com/#conversar): formulário de contato. Assuntos de Izzy ERP e construção civil são atendidos pela Merlion IT pelo WhatsApp (61) 99254-7962.
