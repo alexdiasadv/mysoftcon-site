@@ -100,6 +100,38 @@ input:focus,select:focus,textarea:focus{border-color:var(--royal)}
 header{border-bottom:0}header:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--gradiente)}
 footer{border-top:3px solid;border-image:var(--gradiente) 1}
 .frame{background-color:var(--nuvem)}.of .frame{background-color:var(--branco)}
+
+#inicio .scene{align-items:center;text-align:center;justify-content:center}
+#inicio .scene h1{font-size:clamp(2.2rem,5vw,4.2rem);max-width:20ch}
+#inicio .scene h2{font-size:clamp(1.8rem,3.6vw,3rem);max-width:22ch}
+#inicio .scene p{max-width:55ch}
+#inicio .s{text-align:center}
+#inicio .s h2{font-size:clamp(1.8rem,3.6vw,3rem);max-width:24ch;margin-inline:auto}
+#inicio .s p{max-width:62ch;margin-inline:auto}
+
+#inicio{background:var(--navy);padding:14px}
+#inicio .scene,#inicio .s{border-radius:40px;margin-bottom:14px;overflow:hidden;position:relative}
+#inicio .scene:first-child{background:linear-gradient(135deg,#0a1f44,#123a7a 55%,#0a1f44);background-size:200% 200%;animation:fluxo 14s ease-in-out infinite}
+@keyframes fluxo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+#inicio .scene:first-child::before{content:"";position:absolute;width:60vw;height:60vw;max-width:640px;max-height:640px;border-radius:50%;background:radial-gradient(circle,rgb(80 140 255/.35),transparent 65%);top:-25%;right:-15%;animation:flutua 9s ease-in-out infinite;pointer-events:none}
+#inicio .scene:first-child::after{content:"";position:absolute;width:44vw;height:44vw;max-width:460px;max-height:460px;border-radius:50%;background:radial-gradient(circle,rgb(255 140 60/.22),transparent 65%);bottom:-30%;left:-12%;animation:flutua 11s ease-in-out infinite reverse;pointer-events:none}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+#inicio .bt{border-radius:999px;padding:18px 34px;transition:transform .25s ease,box-shadow .25s ease}
+#inicio .bt:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgb(0 0 0/.35)}
+@media (prefers-reduced-motion:reduce){#inicio .scene:first-child,#inicio .scene:first-child::before,#inicio .scene:first-child::after{animation:none}}
+
+
+/* Linguagem Merlion: navy profundo, dourado de acao, curvas suaves */
+#inicio .scene:first-child{background:linear-gradient(120deg,#060f24 0%,#0a1f44 45%,#14356e 75%,#3a2a12 130%);background-size:200% 200%}
+#inicio .scene:first-child h1{color:#fff}
+#inicio .scene:first-child p{color:#d7e1f2}
+#inicio .bt{background:linear-gradient(135deg,#f2c063,#dd9435);border-color:#dd9435;color:#1c1206;font-weight:800;box-shadow:0 14px 34px rgb(221 148 53/.35)}
+#inicio .bt:hover{box-shadow:0 20px 44px rgb(221 148 53/.45)}
+#inicio .s.dk{background:linear-gradient(130deg,#060f24,#0d2650 60%,#2c1f0d 135%)}
+#inicio .s.dk h2{color:#fff}
+#inicio .s.dk p{color:#d7e1f2}
+#inicio .s.dk b{color:#f2c063}
+#inicio .scene h2::first-line{color:inherit}
 </style>
 </head>
 <body>
