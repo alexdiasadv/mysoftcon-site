@@ -132,6 +132,10 @@ footer{border-top:3px solid;border-image:var(--gradiente) 1}
 #inicio .s.dk p{color:#d7e1f2}
 #inicio .s.dk b{color:#f2c063}
 #inicio .scene h2::first-line{color:inherit}
+
+/* Sobreposicao das cenas ao rolar */
+#inicio .scene{position:sticky;top:72px}
+#inicio .s.dk{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -141,7 +145,7 @@ footer{border-top:3px solid;border-image:var(--gradiente) 1}
 </header>
 <main>
 <div class="v" id="inicio">
-<section class="scene" data-foto="obra"><h1>Você não vai quebrar por falta de obra. Vai quebrar comprando errado.</h1><p>3 sinais de que isso já está acontecendo. E o terceiro é o que fecha as portas. Role a página.</p></section>
+<section class="scene" data-foto="obra"><h1>Você não vai quebrar por falta de obra.<br><span style="color:#f2c063">Vai quebrar comprando errado.</span></h1><p>3 sinais de que isso já está acontecendo. E o terceiro é o que fecha as portas. Role a página.</p></section>
 <section class="scene l" data-foto="cotacao"><h2>Sinal 1: comprar material sem cotação registrada.</h2><p>É dinheiro saindo sem testemunha. O preço fica na memória de quem cotou — e a escolha nunca se explica depois.</p></section>
 <section class="scene r" data-foto="celular"><h2>Sinal 2: a cotação da obra ainda é no WhatsApp.</h2><p>Três fornecedores, cinco áudios e uma planilha para tentar comparar. Quem define o seu preço é o fornecedor, não você.</p></section>
 <section class="scene m" data-foto="nota"><h2>Sinal 3: o pedido chegou.<br>A nota não bate.<br>E ninguém sabe quem aprovou.</h2><p>É assim que a margem morre: em silêncio, compra a compra.</p></section>
