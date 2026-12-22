@@ -99,13 +99,15 @@
   .escuro .kicker{color:#a99bff}
   .escuro h2.titulo{color:#fff}
   .escuro .sub{color:#a9b2c4}
-  .modulos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;list-style:none}
-  .modulos li{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(255,255,255,.03);transition:border-color .18s ease,background .18s ease,transform .18s ease}
-  .modulos li:hover{border-color:rgba(0,194,255,.42);background:rgba(255,255,255,.055);transform:translateY(-3px)}
-  .modulos .icone{width:44px;height:44px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(108,92,231,.9),rgba(74,63,196,.9));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-  .modulos .icone svg{width:21px;height:21px}
-  .modulos b{display:block;color:#fff;font-size:1.02rem;line-height:1.35}
-  .modulos span{color:#9fb0cc;font-size:.93rem}
+  .solucoes{display:grid;gap:14px;list-style:none;max-width:920px}
+  .solucoes li{display:flex;gap:20px;align-items:center;padding:24px 28px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:rgba(255,255,255,.03);transition:border-color .18s ease,background .18s ease,transform .18s ease}
+  .solucoes li:hover{border-color:rgba(0,194,255,.42);background:rgba(255,255,255,.055);transform:translateY(-3px)}
+  .solucoes .icone{width:56px;height:56px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--violeta),var(--violeta-escuro));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 22px -12px rgba(108,92,231,.8)}
+  .solucoes .icone svg{width:26px;height:26px}
+  .solucoes b{display:block;color:#fff;font-size:1.12rem;line-height:1.35;letter-spacing:-.01em}
+  .solucoes span{color:#9fb0cc;font-size:.97rem}
+  .solucoes .check{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(0,194,255,.55);color:var(--ciano);display:flex;align-items:center;justify-content:center}
+  .solucoes .check svg{width:13px;height:13px}
 
   /* passos */
   .passos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -164,7 +166,9 @@
   }
   @media (max-width:720px){
     section{padding:60px 0}
-    .modulos{grid-template-columns:1fr}
+    .solucoes li{padding:20px;gap:16px}
+    .solucoes .icone{width:48px;height:48px;border-radius:14px}
+    .solucoes .check{display:none}
     .topo .tag{display:none}
     .btn{width:100%}
     .btn-sec{margin:0 auto}
@@ -285,21 +289,17 @@
   <section class="escuro">
     <div class="wrap">
       <div class="cabeca revelar">
-        <p class="kicker">Gestão completa</p>
-        <h2 class="titulo">O que a Criae Gestão organiza</h2>
-        <p class="sub">A base de gestão da sua empresa, com implantação, treinamento e suporte, vendido e acompanhado pela MYSOFTCON.</p>
+        <p class="kicker">Criae Gestão e Desenvolvimento</p>
+        <h2 class="titulo">Soluções que acompanham o crescimento da sua empresa.</h2>
+        <p class="sub">Tecnologia integrada, gestão eficiente e suporte especializado.</p>
       </div>
-      <ul class="modulos">
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg></span><p><b>Vendas</b><span>Registro e acompanhamento das vendas</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><p><b>Estoque</b><span>Controle de produtos e quantidades</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><p><b>Contas a pagar e a receber</b><span>O financeiro em um lugar só</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.4c1.6.7 2.6 2.1 2.9 4.1"/></svg></span><p><b>Clientes</b><span>Cadastro e gestão da sua base</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6V2Z"/><path d="M14 2v6h6M9.5 13h6M9.5 17h6"/></svg></span><p><b>Notas fiscais</b><span>Emissão pelo sistema</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M2.5 10 12 3l9.5 7H2.5Z"/></svg></span><p><b>Integração bancária</b><span>Conciliação com o banco</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><p><b>Relatórios e indicadores</b><span>Enxergar o resultado do mês</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16M15.5 4v16"/></svg></span><p><b>Importação de planilhas</b><span>Sair da planilha sem redigitar tudo</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5Z"/></svg></span><p><b>Acesso web</b><span>Usar de onde estiver</span></p></li>
-        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span><p><b>Implantação, treinamento e suporte</b><span>Acompanhamento na entrada</span></p></li>
+      <ul class="solucoes">
+        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><p><b>Gestão empresarial — ERP</b><span>Estoque, vendas, financeiro e relatórios.</span></p><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span></li>
+        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22V2Z"/><path d="M9.5 7h5M9.5 11h5"/></svg></span><p><b>Gestão fiscal</b><span>Emissão de notas fiscais e certificados digitais.</span></p><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span></li>
+        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></span><p><b>Desenvolvimento personalizado</b><span>Sistemas, aplicativos, CRMs e integrações.</span></p><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span></li>
+        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5Z"/></svg></span><p><b>Soluções digitais</b><span>Lojas virtuais, sites e presença digital.</span></p><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span></li>
+        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><p><b>Consultoria e gestão</b><span>Organização de processos e apoio estratégico.</span></p><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span></li>
+        <li class="revelar"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/><path d="M19.5 20a3 3 0 0 1-3 2h-3"/></svg></span><p><b>Suporte especializado</b><span>Acompanhamento, manutenção e evolução tecnológica.</span></p><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span></li>
       </ul>
     </div>
   </section>
