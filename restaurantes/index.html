@@ -701,7 +701,7 @@ function origemResumida(origem) {
 }
 function montarLinkWhatsApp(numero, leadId, origem) {
   const ref = codigoRef(leadId);
-  const texto = "Olá! Quero o canal próprio de pedidos do meu restaurante. Vim pela página da MYSOFTCON e quero conversar 15 minutos. " +
+  const texto = "Olá, gostaria de saber mais sobre a gestão do meu restaurante. " +
     "[ref:" + ref + "]";
   return "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
 }
@@ -744,7 +744,7 @@ function iniciarPixel(leadId) {
 }
 function montarLinkPlano(plano, leadId, origem) {
   const ref = codigoRef(leadId);
-  const texto = "Olá! Quero o canal próprio de pedidos do meu restaurante, plano " + plano + ". Vim pela página da MYSOFTCON. " +
+  const texto = "Olá, gostaria de saber mais sobre a gestão do meu restaurante, plano " + plano + ". " +
     "[ref:" + ref + "]";
   return "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
 }
