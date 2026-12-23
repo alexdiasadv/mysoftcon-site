@@ -588,7 +588,7 @@ function origemResumida(origem) {
 }
 function montarLinkWhatsApp(numero, leadId, origem) {
   const ref = codigoRef(leadId);
-  const texto = "Olá! Quero organizar a gestão da minha empresa. Vim pela página do Gestão Criae e quero conversar 15 minutos. " +
+  const texto = "Olá, gostaria de saber mais sobre o Gestão Criae. " +
     "[ref:" + ref + "]";
   return "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
 }
