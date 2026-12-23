@@ -658,7 +658,7 @@
 "use strict";
 /* ============================================================
    MYSOFTCON Campaign Center — landing restaurantes
-   Rastreamento first-touch + lead_id + WhatsApp com referência.
+   Rastreamento de origem por página + lead_id + WhatsApp com referência.
    Mesmo padrão da landing Gestão Criae.
    ============================================================ */
 
@@ -669,9 +669,9 @@ const PIXEL_ID = "1461360639401793";
 
 const WHATSAPP_NUMERO = "5561992036005";
 const PARAMS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"];
-const COOKIE_ORIGEM = "msc_origem";
+const COOKIE_ORIGEM = "msc_origem_restaurantes";
 const COOKIE_CONSENT = "msc_consent";
-const SESSAO_ORIGEM = "msc_origem_sessao";
+const SESSAO_ORIGEM = "msc_origem_sessao_restaurantes";
 
 /* ---------- funções puras (testáveis) ---------- */
 function capturarParams(search) {
@@ -702,7 +702,7 @@ function origemResumida(origem) {
 function montarLinkWhatsApp(numero, leadId, origem) {
   const ref = codigoRef(leadId);
   const texto = "Olá! Quero o canal próprio de pedidos do meu restaurante. Vim pela página da MYSOFTCON e quero conversar 15 minutos. " +
-    "[ref:" + ref + "] (origem: " + origemResumida(origem) + ")";
+    "[ref:" + ref + "]";
   return "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
 }
 
@@ -745,7 +745,7 @@ function iniciarPixel(leadId) {
 function montarLinkPlano(plano, leadId, origem) {
   const ref = codigoRef(leadId);
   const texto = "Olá! Quero o canal próprio de pedidos do meu restaurante, plano " + plano + ". Vim pela página da MYSOFTCON. " +
-    "[ref:" + ref + "] (origem: " + origemResumida(origem) + ")";
+    "[ref:" + ref + "]";
   return "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
 }
 function dispararLeadPlano(leadId, plano) {
@@ -763,8 +763,9 @@ function dispararLead(leadId) {
 
   const daUrl = capturarParams(window.location.search);
   const salva = origemSalva();
-  /* first-touch: a primeira origem conhecida vence */
-  const origem = temOrigem(salva) ? salva : daUrl;
+  /* origem por página: UTM nova na URL sempre sobrescreve a salva
+     desta página; sem UTM, usa só a salva desta mesma página */
+  const origem = temOrigem(daUrl) ? daUrl : salva;
   const leadId = gerarLeadId();
 
   /* mantém os parâmetros da sessão mesmo sem consentimento (sem cookie) */
@@ -773,7 +774,7 @@ function dispararLead(leadId) {
   const consent = lerCookie(COOKIE_CONSENT);
   const banner = document.getElementById("consent");
   if (consent === "sim") {
-    if (temOrigem(origem) && !lerCookie(COOKIE_ORIGEM)) {
+    if (temOrigem(origem)) {
       gravarCookie(COOKIE_ORIGEM, JSON.stringify(origem), 30);
     }
   } else if (consent !== "nao" && banner) {
