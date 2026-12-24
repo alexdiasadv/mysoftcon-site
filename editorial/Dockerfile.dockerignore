@@ -1,0 +1,9 @@
+**
+!editorial/
+!editorial/backend/
+!editorial/backend/*.py
+!editorial/backend/*.html
+!editorial/backend/seed.json
+!editorial/backend/requirements.txt
+!caderno/
+!caderno/**

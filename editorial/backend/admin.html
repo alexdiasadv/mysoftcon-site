@@ -1,0 +1,175 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel editorial — MYSOFTCON</title>
+<link rel="stylesheet" href="/caderno/styles.css"><link rel="stylesheet" href="/caderno/chapters.css">
+<style>
+[hidden]{display:none!important}body{color:#302e3a}header,nav,.bar,.line{display:flex;align-items:center;flex-wrap:wrap;gap:14px}header{padding:24px 0;border-bottom:1px solid #39364a55}header strong{letter-spacing:.06em;margin-right:auto}button,.link{background:none;border:1px solid #39364a50;border-radius:4px;color:#282434;padding:10px 16px;cursor:pointer}button:hover,button[aria-current=true]{background:#e9e5fa;color:#281dab}.blue{background:#3127b8;color:white;border:1px solid #3027ac}.blue:hover{background:#23208e;color:white}main{padding:34px 0}h1,h2,h3{font:400 clamp(42px,5vw,76px)/1.1 Fraunces,serif;letter-spacing:-.045em;margin:14px 0 24px}h2{font-size:34px}h3{font-size:24px}em{font:700 1.12em Caveat,cursive;color:#3029bc;letter-spacing:-.03em}form,label{display:grid;gap:8px}label{font-weight:700;font-size:14px}input,textarea,select,#writing{width:100%;font:400 17px/1.55 DM,sans-serif;background:#fffdf799;border:1px solid #39364a50;border-radius:4px;color:inherit;padding:11px 14px}textarea{min-height:85px}form{gap:20px}#login{max-width:480px;margin:6vh auto 0}#login h1{font-size:clamp(42px,6vw,63px)}#login p{margin-bottom:18px}nav{margin-bottom:30px}nav button{border:0;border-bottom:1px solid #39364a55;border-radius:0}.grid{display:grid;grid-template-columns:255px minmax(0,1fr);gap:5vw}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair>*{min-width:0}aside button{display:block;width:100%;margin-bottom:8px;text-align:left;overflow-wrap:anywhere}small{display:block;color:#3732a6;font-weight:700;margin-bottom:6px}#title{font:27px Fraunces}#writing{min-height:320px;line-height:1.7;overflow-wrap:anywhere}#writing i,.article em{font:italic 1em DM;color:inherit}#writing:empty:before{content:'Escreva seu artigo aqui…';opacity:.6}.line{justify-content:space-between;padding:18px 0;border-bottom:1px solid #39364a55;overflow-wrap:anywhere}.line span{max-width:100%}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}.gallery img,#photo{width:100%;height:140px;object-fit:contain}.gallery button{overflow-wrap:anywhere}#notice{position:sticky;bottom:14px;max-width:680px;background:#262043;color:white;padding:14px 22px;margin:0 auto;z-index:10}#notice:empty{display:none}dialog{background:#faf7eb;max-width:min(95%,890px);border:1px solid;padding:28px;margin:auto}dialog::backdrop{background:#19162caa}#read{width:100%;overflow-wrap:anywhere}#read img{max-width:100%}#read p{margin-bottom:1em}#read h2,#writing h2{font:400 30px Fraunces}.bar button{padding:8px 12px}#keyout{word-break:break-all}#articles{max-height:75vh;overflow:auto}#actions{padding:12px 0}.muted{font-size:15px;color:#565261}#team form{max-width:590px}#team h2{margin-top:34px}button:disabled{opacity:.6}a{color:#3029bc}
+@media(max-width:760px){.grid,.pair{grid-template-columns:1fr}#articles{max-height:180px;margin-bottom:18px}header{gap:9px;font-size:13px}header img{width:30px}nav{gap:6px}nav button{padding:9px}#writing{min-height:260px}header strong{letter-spacing:0}#upload{max-width:100%}}
+</style></head><body>
+<header class="wrap"><img src="/caderno/assets/logo.png" width="45" alt=""><strong>MYSOFTCON</strong><a href="/blog" target="_blank" rel="noopener">Ver blog ↗</a><button id="exit" hidden>Sair</button></header>
+<main class="wrap">
+<section id="login" hidden><div class="eyebrow">Painel editorial</div><h1>Caderno <em>aberto.</em></h1><p id="hint"></p><form id="access"><label id="emailLabel">E-mail<input type="email" id="email" autocomplete="username" required></label><label id="passLabel">Senha<input type="password" autocomplete="current-password" id="pass" required maxlength="256"></label><button class="blue" id="enter">Entrar</button><button type="button" id="forgot">Primeiro acesso ou esqueci a senha</button></form></section>
+<section id="desk" hidden><p class="eyebrow" id="you"></p><h1>Caderno <em>aberto.</em></h1>
+<nav><button data-view="edit">Artigos</button><button data-view="media">Imagens</button><button data-view="stats">Visualizações</button><button data-view="team" id="manage">Equipe e Muse</button></nav>
+<section id="edit" class="grid"><aside><button class="blue" id="new">+ Novo artigo</button><div id="articles"></div></aside>
+<form id="article"><label>Título<input id="title" maxlength="180" required></label>
+<label>Resumo e descrição para busca<textarea id="summary" maxlength="400"></textarea></label>
+<div class="pair"><label>Autor<input id="author"></label><label>Categoria<input id="category" list="cats"><datalist id="cats"></datalist></label></div>
+<label>Tags, separadas por vírgulas<input id="tags"></label><label>Endereço do artigo<input id="slug" maxlength="100" placeholder="Gerado a partir do título"></label>
+<div class="bar"><button type="button" data-fmt="h2">Subtítulo</button><button type="button" data-fmt="p">Parágrafo</button><button type="button" data-fmt="bold"><b>Negrito</b></button><button type="button" data-fmt="italic"><i>Itálico</i></button><button type="button" id="preview">Prévia</button></div>
+<div id="writing" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto do artigo"></div>
+<div class="pair"><div><label>Capa<select id="cover"></select></label><button type="button" id="choose">Abrir biblioteca</button></div><img id="photo" alt="Capa escolhida"></div>
+<label>Descrição da imagem<input id="alt"></label>
+<label>Agendar para (horário de Brasília)<input type="datetime-local" id="when"></label>
+<div id="actions" class="bar"><button id="draft" value="draft">Salvar rascunho</button><button value="schedule">Agendar</button><button class="blue" value="publish" id="publish">Publicar agora</button></div>
+<a id="published" target="_blank" hidden>Ver artigo publicado ↗</a></form></section>
+<section id="media" hidden><h2>Biblioteca de imagens</h2><label>Enviar imagem de até 3 MB<input id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label><p>Escolha uma imagem para usá-la na capa.</p><div class="gallery" id="gallery"></div></section>
+<section id="stats" hidden><h2>Leituras do blog</h2><p class="muted">Aberturas por artigo, incluindo recarregamentos. A contagem começa na ativação do painel.</p><div id="counts"></div></section>
+<section id="team" hidden><h2>Equipe editorial</h2><p>Editores podem criar, editar e publicar. Administradores também gerenciam a equipe e o acesso do Muse.</p><div id="people"></div><h3>Convidar ou redefinir acesso</h3><form id="invite"><label>E-mail<input type="email" id="inviteEmail" required></label><label>Função<select id="role"><option value="editor">Editor</option><option value="admin">Administrador</option></select></label><button>Enviar convite</button></form>
+<h2>Integração com o Muse</h2><p id="keyinfo"></p><label><select id="scope"><option value="draft">Criar apenas rascunhos</option><option value="schedule">Criar rascunhos e agendar novos artigos</option></select></label><div class="bar"><button id="key">Gerar chave</button><button id="revoke">Revogar chave</button></div><p id="keyout"></p></section></section>
+</main><div id="notice" role="status"></div><dialog><button id="close">Fechar prévia</button><article id="read" class="article"></article></dialog>
+<script>
+const $=id=>document.getElementById(id),msg=t=>$('notice').textContent=t
+let data,mode,selected={},dirty=false,token=new URLSearchParams(location.hash.slice(1)).get('senha')
+if(token)history.replaceState({},'',location.pathname)
+const safe=text=>String(text??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fields=['title','summary','author','category','tags','alt','slug','cover']
+const date=p=>!p.date?'Rascunho':new Date(p.date)>new Date()?'Agendado':'Publicado'
+const format=p=>p.date?new Date(p.date).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}):''
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,100).replace(/^-+|-+$/g,'')
+async function api(op,d){
+ const r=await fetch('/editorial/'+op,d?{method:'POST',headers:{'Content-Type':d instanceof File?d.type:'application/json'},body:d instanceof File?d:JSON.stringify(d)}:{})
+ const j=await r.json()
+ if(!r.ok)throw Error(j.detail||'Operação indisponível.')
+ return j
+}
+const run=fn=>async e=>{e?.preventDefault();msg('');try{await fn(e)}catch(err){msg(err.message)}}
+function login(m){
+ mode=m;$('login').hidden=false;$('desk').hidden=$('exit').hidden=true
+ $('hint').textContent=m==='reset'?'Escolha uma nova senha com pelo menos 12 caracteres.':m==='forgot'?'Enviaremos um link ao e-mail cadastrado.':'Entre para escrever, revisar e agendar seus artigos.'
+ $('emailLabel').hidden=$('email').disabled=m==='reset'
+ $('passLabel').hidden=$('pass').disabled=m==='forgot'
+ $('pass').autocomplete=m==='reset'?'new-password':'current-password'
+ $('enter').textContent={login:'Entrar',forgot:'Enviar link',reset:'Salvar senha'}[m]
+ $('forgot').textContent=m==='login'?'Primeiro acesso ou esqueci a senha':'Voltar ao login'
+}
+$('forgot').onclick=()=>{msg('');login(mode==='login'?'forgot':'login')}
+$('access').onsubmit=run(async()=>{
+ $('enter').disabled=true
+ try{
+ await api(mode,{email:$('email').value,password:$('pass').value,token})
+ $('pass').value=''
+ if(mode==='login')await init()
+ else{msg(mode==='reset'?'Senha salva. Entre com a nova senha.':'Se a conta estiver ativa, confira o e-mail, inclusive o spam.');login('login')}
+ }finally{$('enter').disabled=false}
+})
+function view(id){
+ document.querySelectorAll('nav button').forEach(b=>{$(b.dataset.view).hidden=b.dataset.view!==id;b.setAttribute('aria-current',b.dataset.view===id)})
+ window.scrollTo(0,0)
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>view(b.dataset.view))
+function rich(text){
+ return text.split('\n').map(line=>{
+ const tag=line.startsWith('## ')?'h2':'p'
+ return '<'+tag+'>'+safe(tag==='h2'?line.slice(3):line).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>')+'</'+tag+'>'
+ }).join('')
+}
+function md(n){
+ if(n.nodeType===3)return n.textContent
+ const text=[...n.childNodes].map(md).join(''),tag=n.tagName
+ if(tag==='BR')return '\n'
+ if(tag==='B'||tag==='STRONG')return '**'+text+'**'
+ if(tag==='I'||tag==='EM')return '*'+text+'*'
+ if(tag==='H2')return '\n## '+text+'\n'
+ if(tag==='P'||tag==='DIV')return '\n'+text+'\n'
+ return text
+}
+function draft(){
+ const p=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))
+ p.body=md($('writing')).replace(/\n+/g,'\n').trim()
+ p.slug=norm(p.slug||p.title);p.rev=selected.rev||0
+ return p
+}
+function change(){dirty=true;msg('Alterações ainda não salvas.')}
+$('article').oninput=change
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+$('writing').onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
+$('writing').ondrop=e=>e.preventDefault()
+document.querySelectorAll('[data-fmt]').forEach(b=>{
+ b.onmousedown=e=>e.preventDefault()
+ b.onclick=()=>{const f=b.dataset.fmt;$('writing').focus();document.execCommand(['p','h2'].includes(f)?'formatBlock':f,false,f);change()}
+})
+function edit(p={}){
+ if(dirty&&!confirm('Descartar alterações não salvas?'))return
+ selected=p;dirty=false;msg('')
+ fields.forEach(k=>$(k).value=p[k]||'')
+ $('author').value=p.author||'';$('slug').readOnly=!!p.slug
+ $('writing').innerHTML=rich(p.body||'')
+ $('when').value=p.date?new Date(Date.parse(p.date)-10800000).toISOString().slice(0,16):''
+ $('cover').value=p.cover||'/caderno/assets/sketch-hero.webp';$('photo').src=$('cover').value
+ $('draft').textContent=p.date?'Voltar para rascunho':'Salvar rascunho'
+ $('publish').textContent=date(p)==='Publicado'?'Atualizar publicação':'Publicar agora'
+ $('published').hidden=date(p)!=='Publicado';$('published').href='/blog-'+p.slug
+ $('articles').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',data.posts[i].slug===p.slug))
+ view('edit')
+}
+$('preview').onclick=()=>{
+ const p=draft()
+ $('read').innerHTML='<p class="eyebrow">'+safe(p.category)+' · '+safe(p.author)+'</p><h1>'+safe(p.title)+'</h1><p>'+safe(p.summary)+'</p><img src="'+safe(p.cover)+'" alt="'+safe(p.alt)+'">'+rich(p.body)
+ document.querySelector('dialog').showModal()
+}
+$('close').onclick=()=>document.querySelector('dialog').close()
+$('cover').onchange=()=>{$('photo').src=$('cover').value;change()}
+$('choose').onclick=()=>view('media')
+$('new').onclick=()=>edit()
+$('exit').onclick=run(async()=>{if(!dirty||confirm('Sair sem salvar?')){await api('logout',{});dirty=false;location.replace('/admin')}})
+function gallery(){
+ const old=$('cover').value
+ $('cover').replaceChildren(...data.media.map(m=>new Option(m.name,m.url)))
+ if(old)$('cover').value=old
+ $('gallery').replaceChildren(...data.media.map(m=>{
+ const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="'+safe(m.url)+'">'+safe(m.name)
+ b.onclick=()=>{$('cover').value=m.url;$('cover').onchange();view('edit')};return b
+ }))
+}
+$('upload').onchange=run(async()=>{
+ const file=$('upload').files[0];if(!file)return
+ if(file.size>3000000)throw Error('Envie um arquivo de até 3 MB.')
+ await api('upload?name='+encodeURIComponent(file.name),file)
+ data.media=(await api('state')).media;gallery();$('upload').value='';msg('Imagem salva. Escolha uma capa.')
+})
+$('article').onsubmit=run(async e=>{
+ const p=draft();p.action=e.submitter?.value||'draft'
+ if(p.action!=='draft'&&!confirm(p.action==='schedule'?'Agendar esta publicação? O texto ficará oculto até a data escolhida.':'Publicar esta versão no blog?'))return
+ if(p.action==='draft'&&selected.date&&!confirm('Retirar este artigo do ar ou cancelar o agendamento?'))return
+ if(p.action==='schedule')p.date=$('when').value+':00-03:00'
+ const saved=await api('save',p);dirty=false;await init(saved);msg('Artigo salvo · '+date(saved))
+})
+function team(){
+ $('people').innerHTML=data.users.map((u,i)=>'<div class="line"><span>'+safe(u.email)+' · '+(u.role==='admin'?'Administrador':'Editor')+(u.active?'':' · Inativo')+'</span>'+(u.active&&u.email!==data.owner&&u.email!==data.user.email?'<button data-i="'+i+'">Desativar</button>':'')+'</div>').join('')
+ $('people').querySelectorAll('button').forEach(b=>b.onclick=run(async()=>{if(confirm('Desativar a conta e encerrar as sessões?')){await api('disable',{email:data.users[b.dataset.i].email});await refresh()}}))
+ $('keyinfo').textContent=data.muse.length?'Chave ativa para '+(data.muse[0].kind==='draft'?'rascunhos':'rascunhos e agendamentos')+' até '+new Date(data.muse[0].expires*1000).toLocaleDateString('pt-BR'):'Nenhuma chave ativa.'
+}
+async function refresh(){data=await api('state');team()}
+$('invite').onsubmit=run(async()=>{
+ if(!confirm('O convite redefine o acesso se o e-mail já estiver cadastrado. Continuar?'))return
+ await api('invite',{email:$('inviteEmail').value,role:$('role').value});await refresh();msg('Convite solicitado. Verifique a entrega do e-mail.')
+})
+for(const op of ['key','revoke'])$(op).onclick=run(async()=>{
+ if(!confirm('Qualquer chave anterior será invalidada. Continuar?'))return
+ const r=await api(op,{schedule:$('scope').value==='schedule'})
+ $('keyout').textContent=r.key?'Salve no cofre do Muse. Esta chave só aparece agora. '+r.key:'Chave revogada.'
+ await refresh()
+})
+async function init(p){
+ data=await api('state')
+ $('login').hidden=true;$('desk').hidden=$('exit').hidden=false
+ $('you').textContent=data.user.email
+ $('manage').hidden=data.user.role!=='admin'
+ if(!$('manage').hidden)team()
+ gallery()
+ $('cats').replaceChildren(...[...new Set(data.posts.map(p=>p.category))].map(v=>new Option(v,v)))
+ $('articles').replaceChildren(...data.posts.map(p=>{const b=document.createElement('button');b.innerHTML='<small>'+date(p)+' '+format(p)+'</small>'+safe(p.title);b.onclick=()=>edit(p);return b}))
+ $('counts').innerHTML=data.posts.map(p=>{const v=data.views.find(a=>a.slug===p.slug);return '<div class="line"><span>'+safe(p.title)+'</span><b>'+(v?.recent||0)+' em 30 dias · '+(v?.total||0)+' no total</b></div>'}).join('')
+ edit(p)
+}
+if(token)login('reset');else init().catch(()=>login('login'))
+</script></body></html>
