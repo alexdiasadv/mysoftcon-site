@@ -1,13 +1,10 @@
 {
   "cleanUrls": true,
-  "redirects": [
+  "rewrites": [
     {
       "source": "/admin",
-      "destination": "https://mysoftcon-inteligencia.allydiass.chatgpt.site/admin",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
+      "destination": "/api/editorial"
+    },
     {
       "source": "/blog",
       "destination": "/api/caderno"
