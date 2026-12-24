@@ -1,27 +1,23 @@
 # MYSOFTCON
 
-> MYSOFTCON é uma empresa brasileira de tecnologia que vende sistemas de gestão e é parceira comercial oficial da Merlion IT. Assinatura: Technology. Connected. Conceito: Quem compra, constrói.
+> MYSOFTCON é uma empresa brasileira de tecnologia que vende sistemas de gestão, CRM com WhatsApp oficial e operação comercial para pequenas, médias e grandes empresas. Assinatura: Technology. Connected. Atendimento comercial pelo WhatsApp (61) 99203-6005 e pelo e-mail comercial@mysoftcon.com. Site: https://mysoftcon.com/
 
 ## Produtos e soluções
 
-- [Izzy ERP — Compras e Suprimentos para construtoras](https://mysoftcon.com/izzy-erp-compras-construtoras): ERP da Merlion IT para construção civil, apresentado a partir do trabalho de compras da obra. Fluxo: requisição de compra, cotação de fornecedores, mapa de cotação, pedido de compra, recebimento, nota fiscal de entrada, fatura de fornecedor e pagamento. Indicado para construtoras que perdem dinheiro comprando errado, com cotação no WhatsApp e sem registro. Atendimento comercial da Merlion IT pelo WhatsApp (61) 99254-7962.
-- [Gestão Criaê](https://mysoftcon.com/gestao-criae-pequenas-empresas): sistema de gestão web para pequenas empresas saírem da planilha, vendido pela MYSOFTCON. Módulos confirmados pelo dono em 15/12/2026: gestão de vendas, contas a pagar e a receber, cadastro e gestão de clientes, relatórios e indicadores, emissão de notas fiscais, integração bancária, controle de estoque, importação de planilhas, integrações com outros sistemas, acesso web, segurança e políticas de dados, implantação, treinamento e suporte. Preços e planos a confirmar.
-- [Criaê Eduque](https://mysoftcon.com/#solucoes): gestão para escolas, vendido pela MYSOFTCON.
-- [Cardápio Web](https://mysoftcon.com/#solucoes): cardápio digital para restaurantes, vendido pela MYSOFTCON.
-- [CRM](https://mysoftcon.com/#crm): cada contato com história e próximo passo, para quem perde oportunidade porque a conversa ficou no celular de alguém.
-- [Inteligência artificial](https://mysoftcon.com/#ia): ajuda no repetitivo, com gente no que importa.
-- [Automação](https://mysoftcon.com/#automacao): menos digitação entre um passo e outro.
-- [Software sob medida](https://mysoftcon.com/#software): quando o pronto não serve.
-- [Sites](https://mysoftcon.com/#sites): presença que responde ao que o cliente pergunta.
-- [Marketing e distribuição](https://mysoftcon.com/#distribuicao): chegar a quem precisa comprar.
-- [Inteligência de negócios](https://mysoftcon.com/#bi): números que o dono entende.
-- [ERP](https://mysoftcon.com/#erp): a operação em um só lugar. Para construção, Izzy ERP; para pequenas empresas, Gestão Criaê.
+- [Gestão Criae](https://mysoftcon.com/gestao-criae): sistema de gestão empresarial web vendido pela MYSOFTCON para empresas saírem da planilha. Módulos: gestão de vendas, contas a pagar e a receber, cadastro e gestão de clientes, relatórios e indicadores, emissão de notas fiscais, integração bancária, controle de estoque, importação de planilhas, integrações com outros sistemas, acesso web, implantação, treinamento e suporte. Planos: Júnior R$ 79,90/mês, Pleno R$ 179,90/mês, Sênior R$ 389,90/mês.
+- [Gestão para restaurantes](https://mysoftcon.com/restaurantes): solução MYSOFTCON de canal próprio de pedidos para restaurantes, sem comissão por pedido. Cardápio digital, pedidos pelo WhatsApp, gestão de mesas e delivery. Planos: Mesas R$ 169,99/mês, Delivery R$ 209,99/mês, Premium R$ 269,99/mês.
+- [Criae Educ](https://mysoftcon.com/#solucoes): gestão para escolas e instituições de ensino, vendida pela MYSOFTCON, com secretaria, financeiro, pedagógico e comunicação. Preço sob consulta.
+- [CRM MYSOFTCON + ERP MYSOFTCON](https://mysoftcon.com/#crm): pacote de operação comercial completa para pequenas empresas — CRM com WhatsApp oficial, agente de atendimento, agenda de reuniões e sistema de gestão num produto só, marca MYSOFTCON. Faixa de R$ 497 a R$ 997/mês conforme o tamanho da empresa.
+- [Izzy ERP — Compras e Suprimentos para construtoras](https://mysoftcon.com/izzy-erp-compras-construtoras): a MYSOFTCON é parceira comercial oficial da Merlion IT. O Izzy ERP é o sistema da Merlion IT para construção civil, com fluxo de compras da obra: requisição, cotação de fornecedores, mapa de cotação, pedido, recebimento, nota fiscal de entrada, fatura e pagamento. Assuntos de Izzy ERP e construção civil são atendidos pela Merlion IT pelo WhatsApp (61) 99254-7962.
+- [Inteligência artificial e automação](https://mysoftcon.com/#ia): agente de IA no WhatsApp oficial da empresa, qualificação de lead e agendamento de reunião de diagnóstico de 15 minutos.
+- [Sites e landing pages](https://mysoftcon.com/#sites): páginas de produto com origem rastreável até o CRM.
 
-## Conteúdo
+## Quem está por trás
 
-- [Caderno de compras](https://mysoftcon.com/#insights): como comparar três cotações de verdade; a nota não bateu, e agora; por que tanta compra vira urgência.
 - [Quem está por trás](https://mysoftcon.com/#quem): Alex Dias, da MYSOFTCON. Direito (UDF, 2018), Análise e Desenvolvimento de Sistemas (2022), estudos em inovação incluindo MBI Master Innovation. Experiência na OAB/DF, Conselho Federal da OAB, Secretaria de Direitos Humanos, Habitação e Assistência Social e Merlion IT.
 
 ## Contato
 
-- [Conversar](https://mysoftcon.com/#conversar): formulário de contato. Assuntos de Izzy ERP e construção civil são atendidos pela Merlion IT pelo WhatsApp (61) 99254-7962.
+- WhatsApp comercial MYSOFTCON: (61) 99203-6005
+- E-mail: comercial@mysoftcon.com
+- Izzy ERP / construção civil (Merlion IT): WhatsApp (61) 99254-7962
