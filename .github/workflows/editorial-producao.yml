@@ -1,0 +1,47 @@
+name: Editorial produção ou rollback
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Publicar digest aprovado ou voltar à última imagem"
+        type: choice
+        options: [deploy, rollback]
+        required: true
+      image:
+        description: "Imagem completa por digest sha256 aprovada na homologação (vazia em rollback)"
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: editorial-producao
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.EDITORIAL_PRODUCTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: producao
+    timeout-minutes: 20
+    steps:
+      - name: Implantar a versão homologada ou fazer rollback
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          IMAGE: ${{ inputs.image }}
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known"
+          case "$OPERATION" in
+            deploy)
+              [[ "$IMAGE" =~ ^ghcr\.io/alexdiasadv/mysoftcon-editorial@sha256:[a-f0-9]{64}$ ]]
+              command="deploy $IMAGE";;
+            rollback) command=rollback;;
+            *) exit 1;;
+          esac
+          ssh -T -i "$dir/key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known" -o BatchMode=yes -o ConnectTimeout=15 -l "$USER" -- "$HOST" "$command"

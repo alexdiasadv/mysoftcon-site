@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "a-conversa-antes-da-venda",
+    "title": "Antes da venda, a conversa.",
+    "category": "Comercial",
+    "summary": "Por que compreender o cliente vale mais do que automatizar respostas.",
+    "cover": "assets/sketch-hero.webp",
+    "body": "## A pergunta que muda tudo\n\nQuando alguém procura uma empresa, não está necessariamente pronto para comprar. Pode estar comparando alternativas, tentando nomear um problema ou procurando orientação. Um bom processo comercial começa por distinguir esses momentos.\n\n## A IA não precisa fingir ser gente\n\nUm assistente pode organizar o contexto e fazer perguntas pertinentes. Mas inventar condições, responder com certeza quando faltam informações ou esconder sua natureza artificial enfraquece a confiança. É melhor admitir uma dúvida e encaminhar a pessoa certa.\n\n## Um pequeno exercício\n\nLeia cinco conversas recentes da sua operação. Em cada uma, identifique a necessidade, a informação que faltou e o próximo passo combinado. Antes de adicionar automação, resolva as lacunas no processo.",
+    "date": "2026-12-24T03:00:00.000Z",
+    "author": "Editorial MYSOFTCON"
+  },
+  {
+    "slug": "o-rascunho-do-processo",
+    "title": "Todo processo começa com um rascunho.",
+    "category": "Gestão",
+    "summary": "Organizar uma empresa é, antes de tudo, entender como ela funciona.",
+    "cover": "assets/solution-gestao.webp",
+    "body": "## Desenhe o fluxo real\n\nEm uma pequena empresa, o trabalho frequentemente atravessa mensagens, papéis e planilhas. Antes de escolher tecnologia, desenhe quem faz o quê, onde a informação nasce e quem precisa dela depois.\n\n## Procure os atritos\n\nUma informação digitada várias vezes, um pedido sem confirmação ou uma decisão sem registro são sinais de que o processo merece atenção. Não confunda automatizar com melhorar: às vezes o primeiro passo é retirar uma etapa.\n\n## Comece pequeno\n\nEscolha um fluxo, defina um responsável e acompanhe o resultado. Só então avalie o que vale integrar ao sistema de gestão.",
+    "date": "2026-12-24T03:00:00.000Z",
+    "author": "Editorial MYSOFTCON"
+  },
+  {
+    "slug": "tecnologia-com-humanidade",
+    "title": "Tecnologia que não apaga pessoas.",
+    "category": "Inteligência artificial",
+    "summary": "Onde a automação termina e o julgamento humano começa.",
+    "cover": "assets/sketch-notebook.webp",
+    "body": "## O papel do contexto\n\nUma resposta rápida não significa uma resposta útil. Quando o cliente explica uma situação, o atendimento precisa preservar o contexto, evitar perguntas repetidas e reconhecer o que ainda não sabe.\n\n## Responsabilidade é humana\n\nPreços, condições, compromissos e decisões delicadas precisam de regras claras e supervisão adequada. Uma IA é uma ferramenta da equipe, não uma pessoa nem uma autoridade independente.\n\n## Desenhe a passagem de bastão\n\nDetermine quando a IA deve pedir ajuda e o que precisa levar para a pessoa que recebe a conversa. O objetivo é reduzir atrito sem reduzir cuidado.",
+    "date": "2026-12-24T03:00:00.000Z",
+    "author": "Editorial MYSOFTCON"
+  }
+]

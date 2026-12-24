@@ -1,0 +1,95 @@
+name: Editorial CI e homologação
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['editorial/**', 'caderno/**', '.github/workflows/editorial-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editorial-ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validar scripts
+        run: |
+          for file in editorial/ops/*.sh; do bash -n "$file"; done
+          node -e 'new Function(require("fs").readFileSync("editorial/backend/admin.html","utf8").split("<script>")[1].split("</script>")[0])'
+      - name: Construir e testar imagem
+        run: docker build --file editorial/Dockerfile --tag editorial:test .
+      - name: Testar serviço HTTP sem credenciais reais
+        run: |
+          set -euo pipefail
+          docker run --detach --name editorial-test --publish 127.0.0.1:18741:8000 --env OWNER_EMAIL=admin@example.invalid --env SITE_URL=https://example.invalid editorial:test
+          trap 'docker logs --tail 25 editorial-test; docker rm -f editorial-test >/dev/null' EXIT
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:18741/editorial/health
+          curl -fsS http://127.0.0.1:18741/admin | grep 'Painel editorial' >/dev/null
+          curl -fsS http://127.0.0.1:18741/blog | grep 'journal-grid' >/dev/null
+          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18741/editorial/state)" = 401
+      - name: Conservar a imagem testada
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: docker save editorial:test | gzip > editorial-image.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: editorial-image
+          path: editorial-image.tar.gz
+          retention-days: 1
+  registry:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.publish.outputs.image }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: editorial-image
+      - name: Publicar a imagem que passou nos testes
+        id: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image=ghcr.io/alexdiasadv/mysoftcon-editorial
+          gzip -dc editorial-image.tar.gz | docker load
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag editorial:test "$image:$GITHUB_SHA"
+          docker push "$image:$GITHUB_SHA"
+          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:$GITHUB_SHA")
+          [[ "$digest" =~ ^ghcr\.io/alexdiasadv/mysoftcon-editorial@sha256:[a-f0-9]{64}$ ]]
+          echo "image=$digest" >> "$GITHUB_OUTPUT"
+          echo "Imagem pronta: `$digest`" >> "$GITHUB_STEP_SUMMARY"
+  homologacao:
+    if: vars.EDITORIAL_AUTODEPLOY == 'true'
+    needs: registry
+    environment: homologacao
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Implantar remotamente somente em homologação
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          IMAGE: ${{ needs.registry.outputs.image }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$dir/known"
+          [[ "$IMAGE" =~ ^ghcr\.io/alexdiasadv/mysoftcon-editorial@sha256:[a-f0-9]{64}$ ]]
+          ssh -T -i "$dir/key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known" -o BatchMode=yes -o ConnectTimeout=15 -l "$USER" -- "$HOST" "deploy $IMAGE"
