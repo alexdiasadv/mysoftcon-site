@@ -1,3 +1,28 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://mysoftcon-inteligencia.allydiass.chatgpt.site/admin",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "/api/caderno"
+    },
+    {
+      "source": "/blog-:slug",
+      "destination": "/api/caderno?slug=:slug"
+    },
+    {
+      "source": "/capas/:file",
+      "destination": "https://mysoftcon-inteligencia.allydiass.chatgpt.site/capas/:file"
+    },
+    {
+      "source": "/caderno/assets/alex-dias.webp",
+      "destination": "https://mysoftcon-inteligencia.allydiass.chatgpt.site/assets/alex-dias.webp"
+    }
+  ]
 }

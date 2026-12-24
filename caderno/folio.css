@@ -1,0 +1,13 @@
+.folio{position:relative;padding-bottom:8px}
+.spread{position:relative;aspect-ratio:3/2;touch-action:pan-y;user-select:none}
+.spread img{height:100%;pointer-events:none}
+.spread canvas{position:absolute;left:-5%;top:-10%;width:110%;height:120%;mix-blend-mode:multiply;cursor:pointer}
+.folio .hand-note{padding:5px 10px 0 0;font-size:clamp(21px,2vw,29px)}
+.binding:not([hidden]){float:left;display:flex;align-items:center;margin:4px 0 0 2px;color:var(--blue)}
+.binding button{border:0;color:inherit;background:none;font:26px/1 DM,sans-serif;min-width:34px;height:36px;padding:0 4px;border-radius:48%}
+.binding button:hover{background:#e5e2d8}
+.binding output{font:700 18px Caveat,cursive;white-space:nowrap}
+.binding .play{font:700 13px DM,sans-serif;margin-left:4px;padding:0 7px}
+.binding button:disabled{opacity:.36;cursor:default}
+@media(max-width:1150px){.binding:not([hidden]){float:none;justify-content:center}.folio .hand-note{text-align:center;padding:0 0 4px}}
+.binding{position:relative;z-index:1}.spread canvas{pointer-events:none}.spread{cursor:pointer}

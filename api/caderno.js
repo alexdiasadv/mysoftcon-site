@@ -1,0 +1,21 @@
+const source = 'https://mysoftcon-inteligencia.allydiass.chatgpt.site'
+module.exports = async function handler(req,res) {
+  const {slug} = req.query
+  if (slug !== undefined && (typeof slug !== 'string' || !/^[a-z0-9-]{1,100}$/.test(slug))) return res.status(404).end()
+  res.setHeader('Cache-Control','private, no-store')
+  try {
+    const response = await fetch(source + (slug ? '/blog-'+slug : '/blog') + '.html', {redirect:'error',signal:AbortSignal.timeout(8000)})
+    if(response.status===404) return res.status(404).send('Artigo não encontrado.')
+    if(!response.ok) throw Error()
+    const html=await response.text()
+    if(!html.includes('<main id="main">')) throw Error()
+    res.setHeader('Content-Type','text/html; charset=utf-8')
+    return res.status(200).send(html
+      .replace(/(href|src)="\/?assets\//g,'$1="/caderno/assets/')
+      .replace(/(href|src)="([a-z-]+\.(?:js|css))/g,'$1="/caderno/$2')
+      .replace(/href="\/?index\.html/g,'href="/')
+      .replace(/href="\/?([a-z0-9-]+)\.html/g,'href="/$1'))
+  } catch {
+    return res.status(503).send('Blog temporariamente indisponível. Tente novamente em instantes.')
+  }
+}
