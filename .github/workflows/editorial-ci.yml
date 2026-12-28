@@ -67,11 +67,26 @@ jobs:
           gzip -dc editorial-image.tar.gz | docker load
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker tag editorial:test "$image:$GITHUB_SHA"
-          docker push "$image:$GITHUB_SHA"
-          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:$GITHUB_SHA")
-          [[ "$digest" =~ ^ghcr\.io/alexdiasadv/mysoftcon-editorial@sha256:[a-f0-9]{64}$ ]]
-          echo "image=$digest" >> "$GITHUB_OUTPUT"
-          echo "Imagem pronta: `$digest`" >> "$GITHUB_STEP_SUMMARY"
+          push_log=$(mktemp)
+          trap 'rm -f "$push_log"; docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker push "$image:$GITHUB_SHA" | tee "$push_log"
+          pushed_digest=$(awk -v tag="$GITHUB_SHA" '$1 == tag ":" && $2 == "digest:" && $4 == "size:" {print $3}' "$push_log")
+          if [[ ! "$pushed_digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then
+            echo "::error::O push não retornou exatamente um digest válido para a tag do commit."
+            exit 1
+          fi
+          digest="$image@$pushed_digest"
+          # Verify that the immutable manifest is actually readable from GHCR.
+          for attempt in 1 2 3; do
+            if docker manifest inspect "$digest" >/dev/null; then break; fi
+            if [[ "$attempt" == 3 ]]; then
+              echo "::error::Manifesto por digest não encontrado no GHCR."
+              exit 1
+            fi
+            sleep 3
+          done
+          printf 'image=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+          printf 'Imagem pronta: `%s`\n' "$digest" >> "$GITHUB_STEP_SUMMARY"
   homologacao:
     if: vars.EDITORIAL_AUTODEPLOY == 'true'
     needs: registry
