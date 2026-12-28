@@ -22,6 +22,7 @@ jobs:
       - name: Validar scripts
         run: |
           for file in editorial/ops/*.sh; do bash -n "$file"; done
+          python3 editorial/ops/test_release.py
           node -e 'new Function(require("fs").readFileSync("editorial/backend/admin.html","utf8").split("<script>")[1].split("</script>")[0])'
       - name: Construir e testar imagem
         run: docker build --file editorial/Dockerfile --tag editorial:test .
@@ -30,7 +31,7 @@ jobs:
           set -euo pipefail
           docker run --detach --name editorial-test --publish 127.0.0.1:18741:8000 --env OWNER_EMAIL=admin@example.invalid --env SITE_URL=https://example.invalid editorial:test
           trap 'docker logs --tail 25 editorial-test; docker rm -f editorial-test >/dev/null' EXIT
-          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:18741/editorial/health
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 http://127.0.0.1:18741/editorial/health
           curl -fsS http://127.0.0.1:18741/admin | grep 'Painel editorial' >/dev/null
           curl -fsS http://127.0.0.1:18741/blog | grep 'journal-grid' >/dev/null
           test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18741/editorial/state)" = 401
