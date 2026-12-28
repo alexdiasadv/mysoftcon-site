@@ -1,0 +1,32 @@
+services:
+  blog:
+    image: ${EDITORIAL_IMAGE:?image digest required}
+    restart: unless-stopped
+    env_file: ${EDITORIAL_ENV_FILE:?path required}
+    ports:
+      - "127.0.0.1:${EDITORIAL_PORT:?local port required}:8000"
+    volumes:
+      - artigos:/data
+    networks: [editorial]
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 64
+    logging:
+      options:
+        max-size: 5m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/editorial/health',timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+networks:
+  editorial: {}
+volumes:
+  artigos: {}
