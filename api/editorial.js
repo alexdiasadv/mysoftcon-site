@@ -25,6 +25,11 @@ module.exports=async function(req,res){
  res.setHeader('X-Frame-Options','DENY')
  const redirect=to=>{res.setHeader('Location',to);return res.status(303).end()}
  const {op='painel',nonce,key}=req.query
+ // Keep authentication, cookies and password-reset flows on the homologation origin.
+ if(process.env.VERCEL_ENV==='preview' && process.env.VERCEL_GIT_COMMIT_REF==='feat/editorial-vercel-contabo' && process.env.EDITORIAL_PREVIEW_ENABLED==='true'){
+  if(req.method!=='GET'||op!=='painel')return res.status(404).end()
+  return redirect('https://editorial.mysoftcon-crm.duckdns.org/admin')
+ }
  if(req.headers.host==='www.mysoftcon.com'&&req.method==='GET')return redirect(origin+'/admin')
  if(req.headers.host!=='mysoftcon.com')return res.status(403).end()
  const proof=req.cookies['__Host-msP'], token=req.cookies['__Host-msN']
