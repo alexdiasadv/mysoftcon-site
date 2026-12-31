@@ -21,5 +21,56 @@
       "source": "/caderno/assets/alex-dias.webp",
       "destination": "https://mysoftcon-inteligencia.allydiass.chatgpt.site/assets/alex-dias.webp"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.mysoftcon.com"
+        }
+      ],
+      "destination": "https://mysoftcon.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/blog",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://mysoftcon.com/blog>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/blog-a-conversa-antes-da-venda",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://mysoftcon.com/blog-a-conversa-antes-da-venda>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/blog-o-rascunho-do-processo",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://mysoftcon.com/blog-o-rascunho-do-processo>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/blog-tecnologia-com-humanidade",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://mysoftcon.com/blog-tecnologia-com-humanidade>; rel=\"canonical\""
+        }
+      ]
+    }
   ]
 }
