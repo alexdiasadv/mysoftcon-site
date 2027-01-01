@@ -1,0 +1,33 @@
+#nina{width:min(94vw,560px);margin:auto;padding:clamp(18px,5vw,32px);max-height:92dvh;background-color:#fcfaf3;border-color:#50685a;box-shadow:0 20px 70px #12281d44}
+#nina .topline,#nina .controls,#nina .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#nina .topline{font:700 26px/1 Caveat,cursive;color:var(--blue)}
+#nina button{cursor:pointer}
+#nina button:not(.primary){background:none;border:0;color:var(--blue);min-height:42px;padding:0;font-weight:bold}
+#nina #close{width:40px;line-height:1}
+#nina .bar{background:#dce5da;height:5px;margin:12px 0 23px;border-radius:100px}
+#nina .bar div{height:100%;background:var(--blue);border-radius:inherit;transition:width .25s}
+#nina small{font:700 12px/1.3 'DM Sans',sans-serif;letter-spacing:.09em;color:var(--blue);text-transform:uppercase}
+#nina h2{font:400 clamp(28px,6vw,37px)/1.09 Fraunces,serif;letter-spacing:-.045em;margin:8px 0;outline:none;text-wrap:balance}
+#nina p{font-size:16px;margin:8px 0 18px}
+#nina .choice{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:9px 0;border:1px solid #b9c4b9;border-radius:6px 11px 5px 9px;cursor:pointer;background:#fffefa;line-height:1.35}
+#nina .choice:has(:checked){border-color:var(--blue);background:#e3f0e3;box-shadow:inset 0 0 0 1px var(--blue)}
+#nina .choice:hover{border-color:var(--blue)}
+#nina .choice input{width:21px;height:21px;flex:none;accent-color:var(--blue);margin:0;padding:0}
+#nina .choice span span{display:block;font-size:14px;font-weight:400;color:#536057}
+#nina .controls{border-top:1px dashed #acb8ac;margin-top:20px;padding-top:16px}
+#nina .primary{background:#306951;color:white;border:1px solid #306951;min-height:47px;margin-left:auto;justify-content:center;padding:12px 22px;font:700 16px/1.25 'DM Sans',sans-serif}
+#nina .primary:hover{background:#214532}
+#nina [hidden],#nina #error:empty{display:none}
+#nina input,#nina textarea,#nina select{font:400 16px/1.4 'DM Sans',sans-serif;color:var(--ink)}
+#nina select{background:white;border:1px solid #899c90;border-radius:5px;width:100%;padding:12px}
+#nina .note{border-left:3px solid var(--blue);background:#e6efdf;padding:12px 15px;font-size:15px}
+#nina .row{flex-wrap:wrap}
+#nina .row .primary{margin:0}
+#nina a{color:var(--blue)}
+#nina textarea{resize:vertical}
+#nina .mini{font-size:14px}
+#nina #restart{text-decoration:underline}
+#nina .group{margin-top:20px;display:block}
+#nina .choice:has(:disabled){opacity:.7}
+@media(max-width:420px){#nina .row>*{width:100%;text-align:center;margin:0}#nina .controls .primary{padding:12px 15px}}
+#nina .choice span{min-width:0;overflow-wrap:anywhere}#nina .controls{flex-wrap:wrap}
